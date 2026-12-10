@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>NutriSwap prototype</title><link rel="stylesheet" href="main.css?v=1"></head>
+<body><div id="root"></div><script src="main.js?v=1"></script>
+<script>
+// Self-refresh safeguard: if the page loaded a stale main.js (an old build, or none at all),
+// reload once per session so a cached copy never keeps serving an old prototype.
+(function () {
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var ok = typeof window.NUTRISWAP_BUILD === 'string' && window.NUTRISWAP_BUILD.indexOf('nutriswap build 1') === 0;
+        if (!ok && !sessionStorage.getItem('ns-reload-voice')) {
+          sessionStorage.setItem('ns-reload-voice', '1');
+          location.reload();
+        }
+      } catch (e) { /* ignore */ }
+    }, 4000);
+  });
+})();
+</script>
+</body></html>
